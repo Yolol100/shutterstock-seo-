@@ -30,7 +30,13 @@ final class Logger {
 		if ( ! is_array( $logs ) ) {
 			return 0;
 		}
-		return count( array_filter( $logs, static fn( mixed $item ): bool => is_array( $item ) && ( $item['level'] ?? '' ) === $level ) );
+		$count = 0;
+		foreach ( $logs as $item ) {
+			if ( is_array( $item ) && ( $item['level'] ?? '' ) === $level ) {
+				++$count;
+			}
+		}
+		return $count;
 	}
 
 	private function write( string $level, string $action, array $context ): void {
